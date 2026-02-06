@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FNP-Led Polypharmacy Intervention Study</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Plotly.js for advanced visualization if needed, mostly utilizing Chart.js for speed/responsiveness in this specific layout -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <style>
+        /* Custom Chart Container Styles as per requirements */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px; /* Constraint for larger screens */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px; /* Base height */
+            max-height: 400px;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+
+        /* Custom Scrollbar for cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Utility for hiding elements */
+        .hidden-content {
+            display: none;
+        }
+        
+        /* Active Tab Styling */
+        .tab-active {
+            border-bottom: 2px solid #0f766e; /* teal-700 */
+            color: #0f766e;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+    <!-- Chosen Palette: Clinical Calm (Slate, Teal, White) - Professional, trustworthy, clean medical aesthetic. -->
+    
+    <!-- Application Structure Plan: 
+         1. Header: Immediate context setting (Title, Target Population, Intervention).
+         2. Context Section (The 'Why'): Interactive visualization of the problem (Polypharmacy).
+         3. Methodology Section (The 'How'): Side-by-side interactive comparison of Standard Care vs. Intervention (STOPP/START).
+         4. Results Section (The 'What'): Dynamic charts showing projected outcomes (Medication Reduction, Adverse Events).
+         5. Timeline: Simple visual flow of the 6-month study.
+         Why: This flow moves from problem -> solution -> proof, logical for research presentation. -->
+
+    <!-- Visualization & Content Choices:
+         1. Polypharmacy Stats -> Goal: Inform -> Donut Chart -> Simple Breakdown of drug classes.
+         2. Study Groups -> Goal: Compare -> Interactive Cards -> Toggle details to reduce cognitive load.
+         3. Primary Outcome (Med Count) -> Goal: Change -> Grouped Bar Chart -> Clear visual difference between pre/post intervention.
+         4. Secondary Outcome (Adverse Events) -> Goal: Trends -> Line Chart -> Visualizing cumulative events over time.
+         Confirmation: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <!-- Main Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Header Section -->
+        <header class="mb-12 text-center bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+            <div class="inline-flex items-center justify-center p-2 bg-teal-50 rounded-full mb-4">
+                <span class="text-teal-700 font-bold text-xs uppercase tracking-wide px-3">Research Proposal</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 leading-tight">
+                Impact of FNP-Led Structured Deprescribing
+            </h1>
+            <p class="text-lg text-slate-600 max-w-3xl mx-auto mb-6">
+                A comparative study on medication reconciliation strategies for middle-aged adults (45-64) experiencing polypharmacy using STOPP/START criteria.
+            </p>
+            
+            <!-- Quick Stats Row -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mt-8">
+                <div class="p-4 bg-slate-50 rounded-xl">
+                    <div class="text-2xl font-bold text-teal-600">45-64</div>
+                    <div class="text-xs text-slate-500 font-medium uppercase">Age Group</div>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl">
+                    <div class="text-2xl font-bold text-teal-600">5+</div>
+                    <div class="text-xs text-slate-500 font-medium uppercase">Meds (Polypharmacy)</div>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl">
+                    <div class="text-2xl font-bold text-teal-600">6</div>
+                    <div class="text-xs text-slate-500 font-medium uppercase">Months Duration</div>
+                </div>
+                <div class="p-4 bg-slate-50 rounded-xl">
+                    <div class="text-2xl font-bold text-teal-600">FNP</div>
+                    <div class="text-xs text-slate-500 font-medium uppercase">Led Intervention</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Section 1: The Problem Context -->
+        <section class="mb-16">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="text-2xl font-bold text-slate-900 mb-4 flex items-center">
+                        <span class="bg-rose-100 text-rose-600 w-8 h-8 flex items-center justify-center rounded-lg mr-3 text-sm">1</span>
+                        The Challenge: Polypharmacy
+                    </h2>
+                    <p class="text-slate-600 mb-6 leading-relaxed">
+                        Middle-aged adults are increasingly susceptible to polypharmacy, defined as the concurrent use of 5 or more medications. Without structured reconciliation, this leads to increased adverse drug events (ADEs), lower adherence, and higher healthcare costs.
+                    </p>
+                    
+                    <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                        <h3 class="font-semibold text-slate-800 mb-3">Key Risk Factors Identified</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <span class="text-rose-500 mr-2">⚠️</span>
+                                <span class="text-sm text-slate-600">Fragmented care across multiple specialists.</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-rose-500 mr-2">⚠️</span>
+                                <span class="text-sm text-slate-600">Prescribing cascades (treating side effects with more drugs).</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-rose-500 mr-2">⚠️</span>
+                                <span class="text-sm text-slate-600">Lack of routine deprescribing protocols in standard EHR workflows.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Chart 1: Demographics / Med Distribution -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="mb-4 text-center">
+                        <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Common Co-Prescriptions</h3>
+                        <p class="text-xs text-slate-400">Prevalence in Target Demographic</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="demographicsChart"></canvas>
+                    </div>
+                    <div class="mt-4 text-center">
+                        <button id="toggleDemoDataBtn" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-600 px-3 py-1 rounded-md transition-colors">
+                            Switch View: Gender vs. Drug Class
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Methodology & Intervention -->
+        <section class="mb-16 bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+            <div class="bg-slate-900 text-white p-8 md:p-12 text-center">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4">Study Design: Intervention vs. Control</h2>
+                <p class="text-slate-300 max-w-2xl mx-auto">
+                    Comparing the efficacy of standard electronic health record (EHR) verification against a comprehensive, FNP-led structured deprescribing approach utilizing STOPP/START criteria.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2">
+                <!-- Control Group -->
+                <div class="p-8 border-b md:border-b-0 md:border-r border-slate-100 hover:bg-slate-50 transition-colors group">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-slate-800">Control Group</h3>
+                        <span class="px-2 py-1 bg-slate-200 text-slate-600 text-xs rounded font-bold">Standard Care</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mb-6">
+                        Medication reconciliation performed via standard EHR "mark as reviewed" workflow. Focus is on list accuracy rather than appropriateness.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center text-sm text-slate-700">
+                            <span class="w-2 h-2 bg-slate-400 rounded-full mr-3"></span>
+                            Verify name & dosage
+                        </li>
+                        <li class="flex items-center text-sm text-slate-700">
+                            <span class="w-2 h-2 bg-slate-400 rounded-full mr-3"></span>
+                            Check for severe drug-drug interactions
+                        </li>
+                        <li class="flex items-center text-sm text-slate-700">
+                            <span class="w-2 h-2 bg-slate-400 rounded-full mr-3"></span>
+                            Update pharmacy preference
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Intervention Group -->
+                <div class="p-8 bg-teal-50/30 hover:bg-teal-50/50 transition-colors">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-bold text-teal-800">Intervention Group</h3>
+                        <span class="px-2 py-1 bg-teal-100 text-teal-700 text-xs rounded font-bold">FNP-Led + STOPP/START</span>
+                    </div>
+                    <p class="text-sm text-slate-500 mb-6">
+                        Active deprescribing review by a Family Nurse Practitioner. Evaluating clinical indication for every medication.
+                    </p>
+                    
+                    <!-- Interactive STOPP Tool Logic -->
+                    <div class="bg-white rounded-lg border border-teal-100 p-4 shadow-sm">
+                        <h4 class="text-xs font-bold text-teal-600 uppercase mb-2">STOPP Criteria Examples (Click to view)</h4>
+                        <div class="space-y-2" id="stoppCriteriaList">
+                            <!-- JS will populate interactive items here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Projected Outcomes -->
+        <section class="mb-16">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl font-bold text-slate-900 flex items-center justify-center">
+                    <span class="bg-teal-100 text-teal-600 w-8 h-8 flex items-center justify-center rounded-lg mr-3 text-sm">2</span>
+                    Projected Outcomes (6 Months)
+                </h2>
+                <p class="text-slate-600 max-w-2xl mx-auto mt-2">
+                    Simulated data based on research hypotheses. The primary goal is a significant reduction in medication burden without compromising disease control.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Primary Outcome: Med Count -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-teal-500">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">Medication Burden</h3>
+                            <p class="text-xs text-slate-500">Average # of Meds per Patient</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-2xl font-bold text-teal-600">-22%</span>
+                            <span class="text-xs text-slate-400">Expected Reduction</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="medCountChart"></canvas>
+                    </div>
+                    <p class="mt-4 text-xs text-slate-400 text-center italic">
+                        Comparison of Baseline (Day 0) vs. End of Study (Month 6)
+                    </p>
+                </div>
+
+                <!-- Secondary Outcome: Adverse Events -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-rose-500">
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <h3 class="text-lg font-bold text-slate-800">Adverse Drug Events</h3>
+                            <p class="text-xs text-slate-500">Cumulative Incidents Reported</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="block text-2xl font-bold text-rose-500">-35%</span>
+                            <span class="text-xs text-slate-400">Safety Improvement</span>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="adverseEventsChart"></canvas>
+                    </div>
+                    <div class="mt-4 flex justify-center space-x-4">
+                        <button onclick="updateAdverseChart('cumulative')" class="text-xs font-medium text-slate-600 hover:text-rose-600 transition">Cumulative</button>
+                        <span class="text-slate-300">|</span>
+                        <button onclick="updateAdverseChart('monthly')" class="text-xs font-medium text-slate-600 hover:text-rose-600 transition">Monthly Rate</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Timeline -->
+        <section class="bg-slate-100 rounded-2xl p-8 border border-slate-200">
+            <h2 class="text-xl font-bold text-slate-900 mb-8 text-center">Implementation Timeline</h2>
+            <div class="relative">
+                <!-- Line -->
+                <div class="absolute left-4 md:left-1/2 h-full w-0.5 bg-slate-300 -translate-x-1/2 hidden md:block"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Month 0 -->
+                    <div class="md:text-right md:pr-12 relative">
+                        <div class="hidden md:block absolute right-[-30px] top-2 w-4 h-4 rounded-full bg-teal-500 border-2 border-white z-10"></div>
+                        <h4 class="font-bold text-teal-700">Month 0: Recruitment & Baseline</h4>
+                        <p class="text-sm text-slate-600 mt-1">Enrollment of patients aged 45-64 with 5+ meds. Initial FNP review using STOPP criteria.</p>
+                    </div>
+                    <!-- Filler for grid alignment -->
+                    <div class="hidden md:block"></div>
+
+                    <!-- Filler -->
+                    <div class="hidden md:block"></div>
+                    <!-- Month 3 -->
+                    <div class="md:pl-12 relative">
+                        <div class="hidden md:block absolute left-[-30px] top-2 w-4 h-4 rounded-full bg-slate-400 border-2 border-white z-10"></div>
+                        <h4 class="font-bold text-slate-700">Month 3: Interim Analysis</h4>
+                        <p class="text-sm text-slate-600 mt-1">Check-in for adherence, new symptoms, and early reduction in pill burden.</p>
+                    </div>
+
+                    <!-- Month 6 -->
+                    <div class="md:text-right md:pr-12 relative">
+                        <div class="hidden md:block absolute right-[-30px] top-2 w-4 h-4 rounded-full bg-slate-900 border-2 border-white z-10"></div>
+                        <h4 class="font-bold text-slate-900">Month 6: Final Evaluation</h4>
+                        <p class="text-sm text-slate-600 mt-1">Post-intervention medication count, adverse event compilation, and patient satisfaction survey.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mt-12 text-center text-xs text-slate-400 pb-8">
+            <p>© 2024 Research Proposal Dashboard. Generated for Educational Purposes.</p>
+            <p class="mt-2">Frameworks: FNP-Led Care • STOPP/START Criteria • Polypharmacy Management</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // --- Data & Logic ---
+
+        // 1. Demographics Data
+        const demoData = {
+            byClass: {
+                labels: ['Anti-hypertensives', 'Lipid-lowering', 'Anti-diabetic', 'PPIs', 'NSAIDs', 'Psychotropic'],
+                data: [85, 60, 45, 40, 35, 25],
+                colors: ['#0f766e', '#14b8a6', '#5eead4', '#99f6e4', '#ccfbf1', '#e2e8f0']
+            },
+            byGender: {
+                labels: ['Female', 'Male'],
+                data: [58, 42],
+                colors: ['#0f766e', '#cbd5e1']
+            }
+        };
+
+        // 2. STOPP Criteria Interactive List
+        const stoppCriteria = [
+            {
+                category: 'Cardiovascular System',
+                items: [
+                    'Aspirin with no history of coronary, cerebral, or peripheral vascular symptoms.',
+                    'Beta-blocker in combination with Verapamil (risk of heart block).'
+                ]
+            },
+            {
+                category: 'Central Nervous System',
+                items: [
+                    'Benzodiazepines for > 4 weeks (risk of falls, confusion).',
+                    'TCAs with dementia or glaucoma.'
+                ]
+            },
+            {
+                category: 'Gastrointestinal System',
+                items: [
+                    'PPI for uncomplicated peptic ulcer disease > 8 weeks.',
+                    'Antispasmodic drugs with chronic constipation.'
+                ]
+            }
+        ];
+
+        // 3. Projected Outcome Data (Med Counts)
+        const medCountData = {
+            labels: ['Baseline (Day 0)', 'Month 3', 'Month 6'],
+            control: [7.2, 7.1, 7.0], // Minimal change in standard care
+            intervention: [7.3, 6.1, 5.7] // Significant drop in FNP group
+        };
+
+        // 4. Projected Adverse Events Data
+        const aeData = {
+            labels: ['Month 1', 'Month 2', 'Month 3', 'Month 4', 'Month 5', 'Month 6'],
+            cumulative: {
+                control: [2, 5, 9, 14, 19, 24],
+                intervention: [2, 4, 6, 9, 11, 14]
+            },
+            monthly: {
+                control: [2, 3, 4, 5, 5, 5],
+                intervention: [2, 2, 2, 3, 2, 3]
+            }
+        };
+
+
+        // --- Chart Initialization ---
+
+        // Chart 1: Demographics (Donut)
+        const ctxDemo = document.getElementById('demographicsChart').getContext('2d');
+        let demoChart = new Chart(ctxDemo, {
+            type: 'doughnut',
+            data: {
+                labels: demoData.byClass.labels,
+                datasets: [{
+                    data: demoData.byClass.data,
+                    backgroundColor: demoData.byClass.colors,
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'right', labels: { boxWidth: 10, font: { size: 10 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.label + ': ' + context.raw + '%';
+                            }
+                        }
+                    }
+                },
+                layout: { padding: 10 }
+            }
+        });
+
+        // Toggle Logic for Demo Chart
+        let isGenderView = false;
+        document.getElementById('toggleDemoDataBtn').addEventListener('click', () => {
+            isGenderView = !isGenderView;
+            const newData = isGenderView ? demoData.byGender : demoData.byClass;
+            
+            demoChart.data.labels = newData.labels;
+            demoChart.data.datasets[0].data = newData.data;
+            demoChart.data.datasets[0].backgroundColor = newData.colors;
+            demoChart.update();
+        });
+
+
+        // Chart 2: Med Count (Bar Grouped)
+        const ctxMed = document.getElementById('medCountChart').getContext('2d');
+        new Chart(ctxMed, {
+            type: 'bar',
+            data: {
+                labels: medCountData.labels,
+                datasets: [
+                    {
+                        label: 'Control Group',
+                        data: medCountData.control,
+                        backgroundColor: '#cbd5e1',
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Intervention (FNP-Led)',
+                        data: medCountData.intervention,
+                        backgroundColor: '#0f766e',
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Avg Meds per Patient' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+
+        // Chart 3: Adverse Events (Line)
+        const ctxAE = document.getElementById('adverseEventsChart').getContext('2d');
+        let aeChart = new Chart(ctxAE, {
+            type: 'line',
+            data: {
+                labels: aeData.labels,
+                datasets: [
+                    {
+                        label: 'Control Group',
+                        data: aeData.cumulative.control,
+                        borderColor: '#94a3b8', // slate-400
+                        backgroundColor: '#94a3b8',
+                        tension: 0.3,
+                        pointRadius: 4
+                    },
+                    {
+                        label: 'Intervention Group',
+                        data: aeData.cumulative.intervention,
+                        borderColor: '#f43f5e', // rose-500
+                        backgroundColor: '#f43f5e',
+                        tension: 0.3,
+                        pointRadius: 4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Events (Cumulative)' }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        window.updateAdverseChart = function(type) {
+            const dataSet = type === 'cumulative' ? aeData.cumulative : aeData.monthly;
+            const yTitle = type === 'cumulative' ? 'Events (Cumulative)' : 'Events per Month';
+            
+            aeChart.data.datasets[0].data = dataSet.control;
+            aeChart.data.datasets[1].data = dataSet.intervention;
+            aeChart.options.scales.y.title.text = yTitle;
+            aeChart.update();
+        }
+
+
+        // --- STOPP List Generation ---
+        const stoppContainer = document.getElementById('stoppCriteriaList');
+        
+        stoppCriteria.forEach((category, index) => {
+            const item = document.createElement('div');
+            item.className = 'group cursor-pointer';
+            
+            // Header
+            const header = document.createElement('div');
+            header.className = 'flex items-center justify-between p-2 bg-teal-50 rounded hover:bg-teal-100 transition-colors';
+            header.innerHTML = `
+                <span class="text-xs font-bold text-teal-800">${category.category}</span>
+                <span class="text-teal-600 text-xs transform transition-transform group-hover:rotate-180">▼</span>
+            `;
+            
+            // Content (Details)
+            const details = document.createElement('div');
+            details.className = 'hidden p-3 bg-white border border-teal-50 mt-1 rounded text-xs text-slate-600 shadow-sm';
+            
+            const ul = document.createElement('ul');
+            ul.className = 'list-disc pl-4 space-y-1';
+            category.items.forEach(crit => {
+                const li = document.createElement('li');
+                li.textContent = crit;
+                ul.appendChild(li);
+            });
+            details.appendChild(ul);
+            
+            // Interaction
+            header.addEventListener('click', () => {
+                details.classList.toggle('hidden');
+            });
+            
+            item.appendChild(header);
+            item.appendChild(details);
+            stoppContainer.appendChild(item);
+        });
+
+    </script>
+</body>
+</html>
